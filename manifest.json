@@ -1,0 +1,28 @@
+{
+  "id": "s3",
+  "name": "S3-compatible storage",
+  "version": "1.0.0",
+  "minGrodtVersion": "1.0.0",
+  "description": "Stores Grodt's backups in an S3-compatible bucket: Cloudflare R2, Amazon S3, Backblaze B2, Hetzner, Wasabi, MinIO and others.",
+  "apiVersion": 2,
+  "providers": {
+    "s3": { "perMinute": 60, "perDay": 1000 }
+  },
+  "settings": {
+    "bucketUrl": { "label": "Bucket URL (the bucket's S3 API address)" },
+    "accessKeyId": { "label": "Access key ID" },
+    "secretAccessKey": { "label": "Secret access key", "secret": true },
+    "region": { "label": "Region (leave empty unless your provider needs one)" }
+  },
+  "backupDestinations": {
+    "bucket": {
+      "name": "S3-compatible storage",
+      "locationSettings": {
+        "bucketUrl": { "label": "Bucket URL (the bucket's S3 API address)", "required": true },
+        "accessKeyId": { "label": "Access key ID", "required": true },
+        "secretAccessKey": { "label": "Secret access key", "secret": true, "required": true },
+        "region": { "label": "Region (leave empty unless your provider needs one)" }
+      }
+    }
+  }
+}
